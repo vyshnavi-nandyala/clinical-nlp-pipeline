@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: int_patient_conditions
+    description: >
+      Deduplicated active conditions per patient. Most recent visit_date wins when
+      the same patient has the same ICD code across multiple notes.
+    columns:
+      - name: patient_id
+        tests:
+          - not_null
+      - name: icd_code
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_icd_codes')
+              field: icd_code
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['active', 'resolved', 'suspected']
+
+  - name: int_medication_timeline
+    description: >
+      Medications ordered by visit_date per patient with days_since_last_prescription
+      calculated using a LAG window function.
+    columns:
+      - name: extraction_id
+        tests:
+          - not_null
+          - unique
+      - name: note_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_clinical_notes')
+              field: note_id
+      - name: patient_id
+        tests:
+          - not_null
+      - name: medication_name
+        tests:
+          - not_null
+
+  - name: int_note_completeness
+    description: >
+      Per-note completeness score combining ICD extraction count, medication count,
+      diagnosis count, average confidence, and patient ID presence.
+    columns:
+      - name: note_id
+        tests:
+          - not_null
+          - unique
+      - name: note_type
+        tests:
+          - accepted_values:
+              values: ['soap', 'discharge', 'prescription']

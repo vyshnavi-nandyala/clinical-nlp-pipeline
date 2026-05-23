@@ -1,0 +1,34 @@
+name: 'clinical_nlp'
+version: '1.0.0'
+config-version: 2
+
+profile: 'clinical_nlp'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  clinical_nlp:
+    staging:
+      +materialized: view
+      +schema: silver
+      +tags:
+        - clinical
+    intermediate:
+      +materialized: table
+      +schema: silver
+      +tags:
+        - clinical
+    marts:
+      +materialized: table
+      +schema: gold
+      +tags:
+        - clinical

@@ -1,0 +1,142 @@
+[
+  {
+    "note_id": "gold_001",
+    "note": "SOAP NOTE\nPatient ID: a1b2c3d4-e5f6-7890-abcd-ef1234567890\nDate of Visit: 2024-01-15\n\nSUBJECTIVE:\nPatient reports increased thirst and frequent urination for 2 weeks. Also reports occasional headaches in the morning.\n\nOBJECTIVE:\nBP: 148/92 mmHg. HR: 78 bpm. Weight: 92 kg.\n\nASSESSMENT:\n1. Type 2 diabetes mellitus (E11.9) - poorly controlled\n2. Essential hypertension (I10)\n\nPLAN:\n- Metformin 1000mg twice daily by oral route\n- Lisinopril 10mg once daily\n- HbA1c blood test ordered (CPT 83036)\n",
+    "expected_icd_codes": ["E11.9", "I10"],
+    "expected_medications": ["Metformin", "Lisinopril"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_002",
+    "note": "DISCHARGE SUMMARY\nPatient ID: b2c3d4e5-f6a7-8901-bcde-f12345678901\nAdmission Date: 2024-01-10\nDischarge Date: 2024-01-14\n\nCHIEF COMPLAINT:\nAtrial fibrillation with rapid ventricular response.\n\nDISCHARGE DIAGNOSES:\n1. Atrial fibrillation (I48.91)\n2. Chronic kidney disease, stage 3 (N18.3)\n\nDISCHARGE MEDICATIONS:\n- Amlodipine 5mg once daily\n- Omeprazole 20mg once daily before breakfast\n",
+    "expected_icd_codes": ["I48.91", "N18.3"],
+    "expected_medications": ["Amlodipine", "Omeprazole"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_003",
+    "note": "PRESCRIPTION RECORD\nPatient ID: c3d4e5f6-a7b8-9012-cdef-123456789012\nPrescription Date: 2024-02-01\n\nACTIVE DIAGNOSES:\n- Hypothyroidism (E03.9)\n- Major depressive disorder, single episode (F32.9)\n\nMEDICATIONS PRESCRIBED:\nRx: Levothyroxine 50mcg\n    Sig: once daily on empty stomach by oral route\nRx: Sertraline 100mg\n    Sig: once daily by oral route\n",
+    "expected_icd_codes": ["E03.9", "F32.9"],
+    "expected_medications": ["Levothyroxine", "Sertraline"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_004",
+    "note": "SOAP NOTE\nPatient ID: d4e5f6a7-b8c9-0123-defa-234567890123\nDate of Visit: 2024-02-10\n\nASSESSMENT:\n1. Chronic obstructive pulmonary disease (J44.1)\n2. Mild intermittent asthma (J45.909)\n\nPLAN:\n- Albuterol 90mcg/actuation inhaler as needed by inhaled route\n- Spirometry ordered (CPT 94010)\n",
+    "expected_icd_codes": ["J44.1", "J45.909"],
+    "expected_medications": ["Albuterol"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_005",
+    "note": "DISCHARGE SUMMARY\nPatient ID: e5f6a7b8-c9d0-1234-efab-345678901234\nAdmission Date: 2024-02-05\nDischarge Date: 2024-02-08\n\nDISCHARGE DIAGNOSES:\n1. Osteoarthritis of right knee (M17.11)\n2. Essential hypertension (I10)\n\nDISCHARGE MEDICATIONS:\n- Amlodipine 5mg once daily\n- Lisinopril 20mg once daily\n",
+    "expected_icd_codes": ["M17.11", "I10"],
+    "expected_medications": ["Amlodipine", "Lisinopril"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_006",
+    "note": "PRESCRIPTION RECORD\nPatient ID: f6a7b8c9-d0e1-2345-fabc-456789012345\nPrescription Date: 2024-02-20\n\nACTIVE DIAGNOSES:\n- Type 2 diabetes mellitus (E11.9)\n- Essential hypertension (I10)\n\nMEDICATIONS PRESCRIBED:\nRx: Metformin 500mg twice daily by oral route\nRx: Lisinopril 10mg once daily by oral route\nRx: Atorvastatin 40mg once daily at bedtime by oral route\n",
+    "expected_icd_codes": ["E11.9", "I10"],
+    "expected_medications": ["Metformin", "Lisinopril", "Atorvastatin"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_007",
+    "note": "SOAP NOTE\nPatient ID: a7b8c9d0-e1f2-3456-abcd-567890123456\nDate of Visit: 2024-03-01\n\nSUBJECTIVE:\nPatient presents with productive cough and mild shortness of breath for 5 days.\n\nASSESSMENT:\n1. Acute bronchitis (J20.9)\n2. Mild intermittent asthma (J45.909) - underlying\n\nPLAN:\n- Albuterol 90mcg/actuation as needed by inhaled route\n- Omeprazole 20mg once daily before breakfast\n- Chest X-ray ordered (CPT 71046)\n",
+    "expected_icd_codes": ["J20.9", "J45.909"],
+    "expected_medications": ["Albuterol", "Omeprazole"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_008",
+    "note": "DISCHARGE SUMMARY\nPatient ID: b8c9d0e1-f2a3-4567-bcde-678901234567\nDischarge Date: 2024-03-10\n\nDISCHARGE DIAGNOSES:\n1. Chronic kidney disease, stage 3 (N18.3)\n2. Essential hypertension (I10)\n\nDISCHARGE MEDICATIONS:\n- Lisinopril 20mg once daily\n- Amlodipine 5mg once daily\n- Atorvastatin 20mg once daily at bedtime\n",
+    "expected_icd_codes": ["N18.3", "I10"],
+    "expected_medications": ["Lisinopril", "Amlodipine", "Atorvastatin"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_009",
+    "note": "SOAP NOTE\nPatient ID: c9d0e1f2-a3b4-5678-cdef-789012345678\nDate of Visit: 2024-03-15\n\nASSESSMENT:\n1. Atrial fibrillation (I48.91)\n2. Chronic obstructive pulmonary disease (J44.1)\n\nPLAN:\n- Amlodipine 5mg once daily by oral route\n- Albuterol 90mcg/actuation as needed by inhaled route\n- ECG ordered (CPT 93000)\n- Spirometry ordered (CPT 94010)\n",
+    "expected_icd_codes": ["I48.91", "J44.1"],
+    "expected_medications": ["Amlodipine", "Albuterol"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_010",
+    "note": "PRESCRIPTION RECORD\nPatient ID: d0e1f2a3-b4c5-6789-defa-890123456789\nPrescription Date: 2024-03-20\n\nACTIVE DIAGNOSES:\n- Major depressive disorder, single episode (F32.9)\n- Hypothyroidism (E03.9)\n\nMEDICATIONS PRESCRIBED:\nRx: Sertraline 50mg once daily by oral route\nRx: Levothyroxine 50mcg once daily on empty stomach by oral route\n",
+    "expected_icd_codes": ["F32.9", "E03.9"],
+    "expected_medications": ["Sertraline", "Levothyroxine"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_011",
+    "note": "SOAP NOTE\nPatient ID: e1f2a3b4-c5d6-7890-efab-901234567890\nDate of Visit: 2024-04-01\n\nASSESSMENT:\n1. Type 2 diabetes mellitus (E11.9)\n2. Chronic kidney disease, stage 3 (N18.3)\n\nPLAN:\n- Metformin 500mg twice daily by oral route\n- Lisinopril 10mg once daily by oral route\n- Comprehensive metabolic panel ordered (CPT 80053)\n",
+    "expected_icd_codes": ["E11.9", "N18.3"],
+    "expected_medications": ["Metformin", "Lisinopril"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_012",
+    "note": "DISCHARGE SUMMARY\nPatient ID: f2a3b4c5-d6e7-8901-fabc-012345678901\nDischarge Date: 2024-04-08\n\nDISCHARGE DIAGNOSES:\n1. Type 2 diabetes mellitus (E11.9)\n2. Major depressive disorder, single episode (F32.9)\n\nDISCHARGE MEDICATIONS:\n- Metformin 1000mg twice daily\n- Sertraline 100mg once daily\n- Omeprazole 20mg once daily\n",
+    "expected_icd_codes": ["E11.9", "F32.9"],
+    "expected_medications": ["Metformin", "Sertraline", "Omeprazole"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_013",
+    "note": "SOAP NOTE\nPatient ID: a3b4c5d6-e7f8-9012-abcd-123456789012\nDate of Visit: 2024-04-15\n\nASSESSMENT:\n1. Osteoarthritis of right knee (M17.11) - active\n2. Essential hypertension (I10) - active\n\nPLAN:\n- Lisinopril 20mg once daily by oral route\n- Amlodipine 5mg once daily by oral route\n- Knee X-ray 2 views ordered (CPT 73560)\n",
+    "expected_icd_codes": ["M17.11", "I10"],
+    "expected_medications": ["Lisinopril", "Amlodipine"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_014",
+    "note": "PRESCRIPTION RECORD\nPatient ID: b4c5d6e7-f8a9-0123-bcde-234567890123\nPrescription Date: 2024-04-20\n\nACTIVE DIAGNOSES:\n- Mild intermittent asthma (J45.909)\n- Chronic obstructive pulmonary disease (J44.1)\n\nMEDICATIONS PRESCRIBED:\nRx: Albuterol 90mcg/actuation as needed by inhaled route\n",
+    "expected_icd_codes": ["J45.909", "J44.1"],
+    "expected_medications": ["Albuterol"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_015",
+    "note": "DISCHARGE SUMMARY\nPatient ID: c5d6e7f8-a9b0-1234-cdef-345678901234\nAdmission Date: 2024-05-01\nDischarge Date: 2024-05-03\n\nDISCHARGE DIAGNOSES:\n1. Acute bronchitis (J20.9)\n2. Mild intermittent asthma (J45.909) - underlying\n\nDISCHARGE MEDICATIONS:\n- Albuterol 90mcg/actuation as needed by inhaled route\n- Omeprazole 20mg once daily before breakfast\n",
+    "expected_icd_codes": ["J20.9", "J45.909"],
+    "expected_medications": ["Albuterol", "Omeprazole"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_016",
+    "note": "SOAP NOTE\nPatient ID: d6e7f8a9-b0c1-2345-defa-456789012345\nDate of Visit: 2024-05-10\n\nASSESSMENT:\n1. Hypothyroidism (E03.9)\n2. Type 2 diabetes mellitus (E11.9)\n\nPLAN:\n- Levothyroxine 50mcg once daily on empty stomach by oral route\n- Metformin 1000mg twice daily by oral route\n- Thyroid stimulating hormone test ordered (CPT 84443)\n- HbA1c ordered (CPT 83036)\n",
+    "expected_icd_codes": ["E03.9", "E11.9"],
+    "expected_medications": ["Levothyroxine", "Metformin"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_017",
+    "note": "PRESCRIPTION RECORD\nPatient ID: e7f8a9b0-c1d2-3456-efab-567890123456\nPrescription Date: 2024-05-15\n\nACTIVE DIAGNOSES:\n- Atrial fibrillation (I48.91)\n- Essential hypertension (I10)\n\nMEDICATIONS PRESCRIBED:\nRx: Amlodipine 5mg once daily by oral route\nRx: Lisinopril 20mg once daily by oral route\nRx: Atorvastatin 40mg once daily at bedtime by oral route\n",
+    "expected_icd_codes": ["I48.91", "I10"],
+    "expected_medications": ["Amlodipine", "Lisinopril", "Atorvastatin"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_018",
+    "note": "SOAP NOTE\nPatient ID: f8a9b0c1-d2e3-4567-fabc-678901234567\nDate of Visit: 2024-05-20\n\nASSESSMENT:\n1. Chronic kidney disease, stage 3 (N18.3)\n2. Major depressive disorder, single episode (F32.9)\n\nPLAN:\n- Lisinopril 10mg once daily by oral route\n- Sertraline 50mg once daily by oral route\n- Urinalysis ordered (CPT 81001)\n- CBC ordered (CPT 85025)\n",
+    "expected_icd_codes": ["N18.3", "F32.9"],
+    "expected_medications": ["Lisinopril", "Sertraline"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_019",
+    "note": "DISCHARGE SUMMARY\nPatient ID: a9b0c1d2-e3f4-5678-abcd-789012345678\nDischarge Date: 2024-05-28\n\nDISCHARGE DIAGNOSES:\n1. Chronic obstructive pulmonary disease (J44.1)\n2. Type 2 diabetes mellitus (E11.9)\n\nDISCHARGE MEDICATIONS:\n- Albuterol 90mcg/actuation as needed by inhaled route\n- Metformin 1000mg twice daily by oral route\n- Atorvastatin 20mg once daily at bedtime by oral route\n",
+    "expected_icd_codes": ["J44.1", "E11.9"],
+    "expected_medications": ["Albuterol", "Metformin", "Atorvastatin"],
+    "expected_diagnosis_count": 2
+  },
+  {
+    "note_id": "gold_020",
+    "note": "SOAP NOTE\nPatient ID: b0c1d2e3-f4a5-6789-bcde-890123456789\nDate of Visit: 2024-06-01\n\nASSESSMENT:\n1. Essential hypertension (I10) - active, well-controlled\n2. Hypothyroidism (E03.9) - active\n3. Mild intermittent asthma (J45.909) - active, stable\n\nPLAN:\n- Lisinopril 10mg once daily by oral route\n- Levothyroxine 50mcg once daily on empty stomach by oral route\n- Albuterol 90mcg/actuation as needed by inhaled route\n- Lipid panel ordered (CPT 80061)\n",
+    "expected_icd_codes": ["I10", "E03.9", "J45.909"],
+    "expected_medications": ["Lisinopril", "Levothyroxine", "Albuterol"],
+    "expected_diagnosis_count": 3
+  }
+]

@@ -1,0 +1,123 @@
+version: 2
+
+sources:
+  - name: raw
+    database: CLINICAL_NLP
+    schema: RAW
+    tables:
+      - name: clinical_notes
+        description: Raw clinical notes loaded from S3
+        columns:
+          - name: note_id
+            tests:
+              - not_null
+              - unique
+          - name: note_type
+            tests:
+              - accepted_values:
+                  values: ['soap', 'discharge', 'prescription']
+
+      - name: icd_extractions
+        description: ICD-10 codes extracted by Claude
+        columns:
+          - name: note_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'clinical_notes')
+                  field: note_id
+
+      - name: medication_extractions
+        description: Medications extracted by Claude
+        columns:
+          - name: note_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'clinical_notes')
+                  field: note_id
+
+      - name: diagnosis_extractions
+        description: Diagnoses extracted by Claude
+        columns:
+          - name: note_id
+            tests:
+              - not_null
+
+      - name: procedure_extractions
+        description: Procedures extracted by Claude
+        columns:
+          - name: note_id
+            tests:
+              - not_null
+
+models:
+  - name: stg_clinical_notes
+    description: Cleaned clinical notes with typed columns
+    columns:
+      - name: note_id
+        tests:
+          - not_null
+          - unique
+      - name: note_type
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['soap', 'discharge', 'prescription']
+
+  - name: stg_icd_codes
+    description: ICD-10 extractions joined to note metadata, confidence >= 0.5
+    columns:
+      - name: extraction_id
+        tests:
+          - not_null
+          - unique
+      - name: note_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_clinical_notes')
+              field: note_id
+      - name: icd_code
+        tests:
+          - not_null
+
+  - name: stg_medications
+    description: Medication extractions joined to note metadata
+    columns:
+      - name: extraction_id
+        tests:
+          - not_null
+          - unique
+      - name: note_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_clinical_notes')
+              field: note_id
+
+  - name: stg_diagnoses
+    description: Diagnosis extractions with status
+    columns:
+      - name: extraction_id
+        tests:
+          - not_null
+          - unique
+      - name: note_id
+        tests:
+          - not_null
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['active', 'resolved', 'suspected']
+
+  - name: stg_procedures
+    description: Procedure extractions joined to note metadata
+    columns:
+      - name: extraction_id
+        tests:
+          - not_null
+          - unique
+      - name: note_id
+        tests:
+          - not_null

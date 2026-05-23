@@ -1,0 +1,80 @@
+version: 2
+
+models:
+  - name: mart_icd_frequency
+    description: >
+      Weekly ICD-10 code frequency with week-over-week percent change.
+      Used for trend analysis and disease surveillance.
+    columns:
+      - name: icd_code
+        tests:
+          - not_null
+      - name: description
+        tests:
+          - not_null
+      - name: icd_chapter
+        tests:
+          - not_null
+      - name: week
+        tests:
+          - not_null
+      - name: total_notes
+        tests:
+          - not_null
+      - name: total_patients
+        tests:
+          - not_null
+
+  - name: mart_medication_prevalence
+    description: >
+      Medication prevalence across all patients and notes.
+      Includes most common dosage and frequency using mode approximation.
+    columns:
+      - name: medication_name
+        tests:
+          - not_null
+          - unique
+      - name: patient_count
+        tests:
+          - not_null
+      - name: note_count
+        tests:
+          - not_null
+
+  - name: mart_patient_condition_summary
+    description: >
+      One row per patient with active condition count, total medications,
+      unique ICD codes array, and days since last visit.
+    columns:
+      - name: patient_id
+        tests:
+          - not_null
+          - unique
+      - name: active_condition_count
+        tests:
+          - not_null
+      - name: total_medications
+        tests:
+          - not_null
+      - name: last_visit_date
+        tests:
+          - not_null
+
+  - name: mart_extraction_quality
+    description: >
+      Per-note extraction quality metrics. needs_review=true when avg_confidence < 0.6.
+      Used for human-in-the-loop review workflows.
+    columns:
+      - name: note_id
+        tests:
+          - not_null
+          - unique
+      - name: total_extractions
+        tests:
+          - not_null
+      - name: avg_confidence
+        tests:
+          - not_null
+      - name: needs_review
+        tests:
+          - not_null
