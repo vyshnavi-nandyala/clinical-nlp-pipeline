@@ -2,13 +2,12 @@
 from __future__ import annotations
 
 import json
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
-from pydantic import ValidationError
 
 from extraction.claude_extractor import ClaudeExtractor
-from extraction.models import ClinicalExtraction, IcdCode
+from extraction.models import ClinicalExtraction
 
 
 def _make_extraction_json(note_id: str = "test_001", extra: dict | None = None) -> str:

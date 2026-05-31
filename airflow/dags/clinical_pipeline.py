@@ -75,11 +75,9 @@ def clinical_pipeline() -> None:
 
     @task()
     def run_textract(note_keys: list[str]) -> list[str]:
-        import boto3
 
         bucket = os.environ["CLINICAL_S3_BUCKET"]
-        region = os.environ.get("AWS_DEFAULT_REGION", "us-east-1")
-        s3 = boto3.client("s3", region_name=region)
+        # boto3 client not required here; TextractClient handles S3 interactions
 
         from extraction.textract_client import TextractClient
         client = TextractClient()
@@ -102,9 +100,10 @@ def clinical_pipeline() -> None:
 
     @task()
     def run_claude_extraction(text_keys: list[str]) -> dict:
-        import boto3
-        from pathlib import Path
         import tempfile
+        from pathlib import Path
+
+        import boto3
 
         from extraction.claude_extractor import ClaudeExtractor
 
@@ -222,7 +221,7 @@ def clinical_pipeline() -> None:
 
     keys = scan_s3_for_new_notes()
     text_keys = run_textract(keys)
-    extraction_stats = run_claude_extraction(text_keys)
+    run_claude_extraction(text_keys)
     load_to_snowflake()
     run_dbt_build()
     quality_stats = run_quality_checks()

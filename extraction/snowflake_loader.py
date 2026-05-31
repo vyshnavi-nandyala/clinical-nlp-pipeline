@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import snowflake.connector
@@ -85,7 +85,7 @@ class SnowflakeLoader:
         source_file: str = "",
         note_type: str = "unknown",
     ) -> None:
-        extracted_at = extraction.extracted_at or datetime.now(timezone.utc).isoformat()
+        extracted_at = extraction.extracted_at or datetime.now(UTC).isoformat()
         conn = self._connect()
         cursor = conn.cursor()
         try:

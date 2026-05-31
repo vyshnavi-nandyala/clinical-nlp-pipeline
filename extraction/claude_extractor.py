@@ -5,7 +5,7 @@ import json
 import os
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import anthropic
@@ -92,7 +92,7 @@ class ClaudeExtractor:
             try:
                 extraction = self._parse_extraction(assistant_content, note_id)
                 extraction.raw_text_length = len(text)
-                extraction.extracted_at = datetime.now(timezone.utc).isoformat()
+                extraction.extracted_at = datetime.now(UTC).isoformat()
                 return extraction
             except (json.JSONDecodeError, ValueError, ValidationError) as exc:
                 last_error = exc

@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import re
-from typing import Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -21,34 +20,34 @@ class IcdCode(BaseModel):
 
 class Medication(BaseModel):
     name: str
-    dosage: Optional[str] = None
-    frequency: Optional[str] = None
-    route: Optional[str] = "oral"
+    dosage: str | None = None
+    frequency: str | None = None
+    route: str | None = "oral"
 
 
 class Diagnosis(BaseModel):
     text: str
-    icd_code: Optional[str] = None
+    icd_code: str | None = None
     status: str = Field(pattern=r"^(active|resolved|suspected)$")
 
 
 class Procedure(BaseModel):
     name: str
-    cpt_code: Optional[str] = None
-    date: Optional[str] = None
+    cpt_code: str | None = None
+    date: str | None = None
 
 
 class ClinicalExtraction(BaseModel):
     note_id: str
-    patient_id: Optional[str] = None
-    visit_date: Optional[str] = None
+    patient_id: str | None = None
+    visit_date: str | None = None
     icd_codes: list[IcdCode] = []
     medications: list[Medication] = []
     diagnoses: list[Diagnosis] = []
     procedures: list[Procedure] = []
     raw_text_length: int = 0
     extraction_model: str = "claude-sonnet-4-20250514"
-    extracted_at: Optional[str] = None
+    extracted_at: str | None = None
 
 
 class ExtractionResult(BaseModel):

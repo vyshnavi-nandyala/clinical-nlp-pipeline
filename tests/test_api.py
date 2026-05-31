@@ -1,11 +1,10 @@
 """Tests for FastAPI routes using httpx.AsyncClient."""
 from __future__ import annotations
 
-import json
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from httpx import AsyncClient, ASGITransport
+from httpx import ASGITransport, AsyncClient
 
 from api.main import app
 from extraction.models import ClinicalExtraction, Diagnosis, IcdCode, Medication
