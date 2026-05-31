@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import os
 import uuid
-from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query
 
@@ -126,7 +125,7 @@ async def icd_frequency(
 @router.get("/medications", response_model=list[MedicationRow])
 async def medications(
     limit: int = Query(default=20, ge=1, le=200),
-    patient_id: Optional[str] = Query(default=None),
+    patient_id: str | None = Query(default=None),
 ) -> list[MedicationRow]:
     try:
         if patient_id:

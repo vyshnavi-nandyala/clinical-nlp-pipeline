@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import BaseModel
 
 from extraction.models import ClinicalExtraction
@@ -9,12 +7,12 @@ from extraction.models import ClinicalExtraction
 
 class ExtractRequest(BaseModel):
     text: str
-    note_id: Optional[str] = None
+    note_id: str | None = None
 
 
 class NoteInput(BaseModel):
     text: str
-    note_id: Optional[str] = None
+    note_id: str | None = None
 
 
 class BatchExtractRequest(BaseModel):
@@ -31,11 +29,11 @@ class IcdFrequencyRow(BaseModel):
     icd_code: str
     description: str
     icd_chapter: str
-    week: Optional[str]
+    week: str | None
     weekly_note_count: int
     total_notes: int
     total_patients: int
-    wow_pct_change: Optional[float]
+    wow_pct_change: float | None
 
 
 class MedicationRow(BaseModel):
@@ -43,8 +41,8 @@ class MedicationRow(BaseModel):
     patient_count: int
     note_count: int
     avg_confidence: float
-    most_common_dosage: Optional[str]
-    most_common_frequency: Optional[str]
+    most_common_dosage: str | None
+    most_common_frequency: str | None
 
 
 class PatientSummaryRow(BaseModel):
@@ -52,14 +50,14 @@ class PatientSummaryRow(BaseModel):
     active_condition_count: int
     total_medications: int
     unique_icd_codes: list[str]
-    last_visit_date: Optional[str]
-    days_since_last_visit: Optional[int]
+    last_visit_date: str | None
+    days_since_last_visit: int | None
 
 
 class QualityRow(BaseModel):
     note_id: str
-    source_file: Optional[str]
-    note_type: Optional[str]
+    source_file: str | None
+    note_type: str | None
     total_extractions: int
     avg_confidence: float
     low_confidence_count: int
